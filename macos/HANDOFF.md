@@ -14,7 +14,7 @@ Setting up a freshly repaired Mac from scratch. Extend the existing dotfiles rep
 | File | Purpose |
 |------|---------|
 | `defaults.sh` | Keyboard (smart-text OFF), trackpad (tap-to-click ON, 3-finger-drag OFF, secondary click ON), reversed scroll. Opt-in extras commented at bottom. |
-| `dock.sh` | Dock behaviour (autohide, magnification, tile/large size, recents, bottom-right Quick Note hot corner) + pinned-app layout rebuilt with `dockutil`. |
+| `dock.sh` | Dock behaviour (autohide, magnification, tile/large size, recents, bottom-right hot corner off) + pinned-app layout rebuilt with `dockutil`. |
 | `keyremap.sh` + `com.dotfiles.keyremap.plist` | Swap **Left Control ↔ Globe/Fn** via `hidutil`, persisted by a LaunchAgent (`com.dotfiles.keyremap`). |
 | `rectangle.sh` + `rectangle.plist` | Restore Rectangle window-manager config via `defaults import`. |
 | `input-sources.sh` | Enable **ABC (US) + German** keyboard layouts. |

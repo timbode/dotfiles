@@ -63,8 +63,8 @@ On `mac`, `bootstrap.sh` also applies system preferences via `macos/`:
   block at the bottom holds opt-in extras (key-repeat speed, Finder
   tweaks, screenshots folder) — uncomment to enable.
 - `macos/dock.sh` — Dock **behaviour** (auto-hide on, magnification on,
-  38px icons / 93px magnified, recents shown, bottom-right hot corner →
-  Quick Note) plus the **pinned-app layout**, rebuilt with `dockutil`. Apps
+  38px icons / 93px magnified, recents shown, bottom-right hot corner
+  off) plus the **pinned-app layout**, rebuilt with `dockutil`. Apps
   that aren't installed are skipped, so third-party/web-app tiles appear only
   once their `.app` exists. Re-capture the knobs from `defaults read
   com.apple.dock`; edit the `add_app` list to change pinned apps.

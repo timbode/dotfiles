@@ -17,8 +17,9 @@ defaults write com.apple.dock magnification -bool true   # magnify icons on hove
 defaults write com.apple.dock tilesize      -int  38     # resting icon size
 defaults write com.apple.dock largesize     -int  93     # magnified icon size
 defaults write com.apple.dock show-recents  -bool true   # show the recent-apps section
-# Bottom-right hot corner → Quick Note (action 14), no modifier key (0)
-defaults write com.apple.dock wvous-br-corner   -int 14
+# Bottom-right hot corner off (action 1). macOS defaults it to Quick Note (14),
+# so it has to be switched off explicitly.
+defaults write com.apple.dock wvous-br-corner   -int 1
 defaults write com.apple.dock wvous-br-modifier -int 0
 
 # ── Pinned apps ───────────────────────────────────────────────────────────────
