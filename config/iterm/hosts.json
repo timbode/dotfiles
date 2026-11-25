@@ -31,7 +31,9 @@
         "Blue Component" : 0.6980392156862745,
         "Alpha Component" : 1,
         "Color Space" : "sRGB"
-      }
+      },
+      "Normal Font" : "FiraCodeNFM-Reg 14",
+      "ASCII Ligatures" : true
     },
     {
       "Rewritable" : true,
@@ -64,7 +66,9 @@
         "Blue Component" : 0.8509803921568627,
         "Alpha Component" : 1,
         "Color Space" : "sRGB"
-      }
+      },
+      "Normal Font" : "FiraCodeNFM-Reg 14",
+      "ASCII Ligatures" : true
     },
     {
       "Rewritable" : true,
@@ -99,7 +103,9 @@
         "Blue Component" : 0.43137254901960786,
         "Alpha Component" : 1,
         "Color Space" : "sRGB"
-      }
+      },
+      "Normal Font" : "FiraCodeNFM-Reg 14",
+      "ASCII Ligatures" : true
     },
     {
       "Rewritable" : true,
@@ -134,7 +140,9 @@
         "Blue Component" : 0.43137254901960786,
         "Alpha Component" : 1,
         "Color Space" : "sRGB"
-      }
+      },
+      "Normal Font" : "FiraCodeNFM-Reg 14",
+      "ASCII Ligatures" : true
     },
     {
       "Rewritable" : true,
@@ -169,7 +177,9 @@
         "Blue Component" : 0.43137254901960786,
         "Alpha Component" : 1,
         "Color Space" : "sRGB"
-      }
+      },
+      "Normal Font" : "FiraCodeNFM-Reg 14",
+      "ASCII Ligatures" : true
     }
   ]
 }

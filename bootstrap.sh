@@ -253,12 +253,17 @@ done
 if [[ $(uname -s) == Darwin ]]; then
     # iTerm dynamic profiles: one per remote, each attaching to that host's
     # tmux session. iTerm rewrites its own plist on quit, so a tracked file
-    # symlinked into this folder is the only way these survive. The profiles
-    # are marked "Rewritable", so edits made in iTerm's settings land in the
-    # tracked file and show up as a diff here.
+    # placed in this folder is the only way these survive. The file is copied,
+    # not linked: the profiles are "Rewritable", so iTerm writes changes made
+    # in its settings window back into the file, and through a link those
+    # writes would land in the repo. Make lasting changes in hosts.json and
+    # re-run bootstrap. The copy is renamed into place in one step, because
+    # iTerm rereads the folder on every change and must never see a half-written
+    # file.
     itermdir="$HOME/Library/Application Support/iTerm2/DynamicProfiles"
     mkdir -p "$itermdir"
-    ln -sfn "$DOTFILES/config/iterm/hosts.json" "$itermdir/hosts.json"
+    cp "$DOTFILES/config/iterm/hosts.json" "$itermdir/.hosts.json.tmp"
+    mv -f "$itermdir/.hosts.json.tmp" "$itermdir/hosts.json"
     # The profiles attach with `tmux -CC`, and iTerm then shows the tmux windows
     # as tabs while it hides the tab running ssh. By default those tabs use a
     # shared profile named "tmux", which has no tab colour. With this setting

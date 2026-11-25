@@ -71,10 +71,8 @@ DOTFILES_LINKS = {
 # Links bootstrap.sh only creates on Darwin. Auditing these everywhere would
 # report them permanently missing on the Linux remotes, and --suggest would
 # then recommend a bootstrap re-run that can never satisfy the check.
-DARWIN_LINKS = {
-    "Library/Application Support/iTerm2/DynamicProfiles/hosts.json":
-        "config/iterm/hosts.json",
-}
+# Empty since iTerm's hosts.json became a copy rather than a link.
+DARWIN_LINKS = {}
 
 PROBE = r'''
 import glob, json, os, platform, subprocess
