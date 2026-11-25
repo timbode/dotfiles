@@ -103,11 +103,12 @@ install_linux() {
             echo "  chsh failed — run manually: chsh -s $(command -v zsh)"
     fi
 
-    # Release assets are per-architecture; eza and glab name them differently.
+    # Release assets are per-architecture; eza names them differently from
+    # glab and gh, which share Go's amd64/arm64 names.
     case "$(uname -m)" in
         x86_64)         EZA_ARCH=x86_64;  GLAB_ARCH=amd64 ;;
         aarch64|arm64)  EZA_ARCH=aarch64; GLAB_ARCH=arm64 ;;
-        *) echo "  ⚠ unsupported arch $(uname -m) — eza/glab will fail" ;;
+        *) echo "  ⚠ unsupported arch $(uname -m) — eza/glab/gh will fail" ;;
     esac
 
     # `--version` rather than `command -v`: a binary for the wrong architecture
@@ -155,6 +156,22 @@ install_linux() {
         rm -rf "$GLAB_TMP"
     fi
 
+    # GitHub CLI. The tag comes from the redirect of releases/latest rather than
+    # the REST API, whose unauthenticated rate limit a shared cluster login node
+    # can exhaust. A tarball into ~/.local/bin, like glab, needs no sudo, which
+    # cluster machines don't grant; Ubuntu's own apt package is also years old.
+    if ! gh --version &>/dev/null; then
+        echo "→ installing gh"
+        GH_TAG=$(curl -fsSLI -o /dev/null -w '%{url_effective}' \
+            https://github.com/cli/cli/releases/latest | sed 's|.*/tag/||')
+        GH_VER="${GH_TAG#v}"
+        GH_TMP=$(mktemp -d)
+        curl -fsSL "https://github.com/cli/cli/releases/download/${GH_TAG}/gh_${GH_VER}_linux_${GLAB_ARCH}.tar.gz" \
+            | tar xz -C "$GH_TMP"
+        mv "$GH_TMP/gh_${GH_VER}_linux_${GLAB_ARCH}/bin/gh" ~/.local/bin/gh
+        rm -rf "$GH_TMP"
+    fi
+
     # Fonts are cosmetic, headless servers render none, and this is the last step
     # before the symlink section -- so an unguarded failure here (missing unzip, a
     # changed archive layout, a rate-limited API yielding an empty URL) aborts
@@ -182,7 +199,7 @@ install_mac() {
             [[ -x "$p" ]] && eval "$("$p" shellenv)" && break
         done
     fi
-    for tool in eza starship atuin zoxide fzf glab; do
+    for tool in eza starship atuin zoxide fzf glab gh; do
         command -v "$tool" &>/dev/null || brew install "$tool"
     done
     for cask in font-fira-code-nerd-font font-fira-code font-fira-sans; do

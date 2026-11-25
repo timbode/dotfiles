@@ -13,6 +13,7 @@ Terminal setup for zsh on macOS and Linux. Covers prompt, file listing, history,
 | [fzf](https://github.com/junegunn/fzf) | Fuzzy finder — Ctrl-T (files), Alt-C (cd) |
 | [zoxide](https://github.com/ajeetdsouza/zoxide) | Frecent directory jumps: `z`, `zi` |
 | [glab](https://gitlab.com/gitlab-org/cli) | GitLab CLI |
+| [gh](https://cli.github.com) | GitHub CLI |
 
 ## Machine palettes
 
