@@ -1,0 +1,48 @@
+#!/bin/zsh
+# Move the current Safari tab to Zen, sorted into a workspace by its URL.
+#   Git    – code hosting (GitHub, GitLab, Codeberg, …)
+#   Papers – arXiv, DOIs, publishers, preprint servers, PDFs
+#   Main   – everything else
+#
+# Sorting needs one container per workspace in Zen and the add-on
+# "Open external links in a container" (handles ext+container: links).
+# Until that is set up, USE_CONTAINERS=0 just opens the tab in Zen.
+USE_CONTAINERS=0
+
+url=$(osascript -e 'tell application "Safari" to get URL of current tab of front window' 2>&1)
+if (( $? )) || [[ -z $url || $url == "missing value" ]]; then
+  echo "safari2zen: could not get the current Safari tab: $url" >&2
+  exit 1
+fi
+
+case $url in
+  *://github.com/*|*://gist.github.com/*|*://gitlab.com/*|*://*.gitlab.io/*|\
+  *://codeberg.org/*|*://bitbucket.org/*|*://sr.ht/*|*://*.sr.ht/*|\
+  *://huggingface.co/*|*://juliahub.com/*|*://pypi.org/*)
+    ws=Git ;;
+  *://arxiv.org/*|*://*.arxiv.org/*|*://doi.org/*|*://dx.doi.org/*|\
+  *://openreview.net/*|*://*.semanticscholar.org/*|*://scholar.google.*|\
+  *://*.sciencedirect.com/*|*://link.springer.com/*|*://*.springer.com/*|\
+  *://ieeexplore.ieee.org/*|*://dl.acm.org/*|*://pubsonline.informs.org/*|\
+  *://optimization-online.org/*|*://*.optimization-online.org/*|\
+  *://epubs.siam.org/*|*://*.wiley.com/*|*://*.tandfonline.com/*|\
+  *://*.nature.com/*|*://*.science.org/*|*://*.ssrn.com/*|*://*.jstor.org/*|\
+  *://*.researchgate.net/*|*://proceedings.mlr.press/*|*://papers.nips.cc/*|\
+  *://proceedings.neurips.cc/*|*://aclanthology.org/*|*://*.biorxiv.org/*|\
+  *://*.medrxiv.org/*|*://*.mdpi.com/*|*://*.pnas.org/*|*://*.aps.org/*|\
+  *.pdf|*.pdf\?*|*.pdf#*)
+    ws=Papers ;;
+  *)
+    ws=Main ;;
+esac
+
+if (( USE_CONTAINERS )); then
+  enc=$(/usr/bin/python3 -c 'import sys, urllib.parse; print(urllib.parse.quote(sys.argv[1], safe=""))' "$url")
+  target="ext+container:name=$ws&url=$enc"
+else
+  target=$url
+fi
+
+# -g: don't bring Zen to the front. Close the Safari tab only if Zen took it.
+open -g -a Zen "$target" &&
+  osascript -e 'tell application "Safari" to close current tab of front window'
