@@ -1,0 +1,12 @@
+{
+  "name": "julia-folding",
+  "displayName": "Julia folding with docstrings",
+  "description": "Folds Julia docstrings and other triple-quoted strings, on top of the usual indentation folds.",
+  "version": "0.1.0",
+  "publisher": "local",
+  "private": true,
+  "engines": { "vscode": "^1.80.0" },
+  "categories": ["Other"],
+  "activationEvents": ["onLanguage:julia"],
+  "main": "./extension.js"
+}

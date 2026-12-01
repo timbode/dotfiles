@@ -249,6 +249,11 @@ for variant in server cluster gpu cloud; do
     mkdir -p ~/.config/eza/$variant
     ln -sfn "$DOTFILES/config/eza/$variant.yml" ~/.config/eza/$variant/theme.yml
 done
+# VS Code: fold Julia docstrings (see config/vscode/julia-folding/extension.js).
+# VS Code loads every folder in ~/.vscode/extensions at startup.
+if [[ -d ~/.vscode/extensions ]]; then
+    ln -sfn "$DOTFILES/config/vscode/julia-folding" ~/.vscode/extensions/local.julia-folding
+fi
 
 if [[ $(uname -s) == Darwin ]]; then
     # iTerm dynamic profiles: one per remote, each attaching to that host's
