@@ -44,17 +44,21 @@ function closeBlocks(open, indent, ranges) {
 /**
  * Indentation folds as VS Code computes them: a line starts a fold when the
  * lines after it are indented deeper, and the fold ends at the last of those
- * lines, so a closing `end` stays visible.
+ * lines, so a closing `end` stays visible. Lines inside a triple-quoted
+ * string count as blank, so an indented signature in a docstring starts no
+ * fold of its own (VS Code keeps only one fold per start line).
  *
  * @param {string[]} lines  Text of the document, one entry per line.
  * @param {number} tabSize  Columns per tab stop.
+ * @param {Set<number>} insideStrings  Lines strictly between the opening and
+ *     closing line of a triple-quoted string.
  * @returns {vscode.FoldingRange[]} One fold per indented block.
  */
-function indentationRanges(lines, tabSize) {
+function indentationRanges(lines, tabSize, insideStrings) {
   const ranges = [];
   const open = [];
   for (let i = 0; i < lines.length; i++) {
-    const indent = indentOf(lines[i], tabSize);
+    const indent = insideStrings.has(i) ? -1 : indentOf(lines[i], tabSize);
     if (indent < 0) continue;
     closeBlocks(open, indent, ranges);
     for (const block of open) block[2] = i;
@@ -108,6 +112,18 @@ function tripleQuoteRanges(lines) {
 }
 
 /**
+ * Lines strictly inside the given folds, without their first and last line.
+ *
+ * @param {vscode.FoldingRange[]} ranges  Folds, here those of strings.
+ * @returns {Set<number>} Zero-based line numbers.
+ */
+function linesInside(ranges) {
+  const inside = new Set();
+  for (const r of ranges) for (let i = r.start + 1; i < r.end; i++) inside.add(i);
+  return inside;
+}
+
+/**
  * Registers the folding provider for Julia documents.
  *
  * @param {vscode.ExtensionContext} context  Holds the registration for disposal.
@@ -124,10 +140,11 @@ function activate(context) {
       const tabSize = vscode.workspace.getConfiguration("editor", document).get("tabSize", 4);
       const lines = [];
       for (let i = 0; i < document.lineCount; i++) lines.push(document.lineAt(i).text);
+      const strings = tripleQuoteRanges(lines);
       return [
-        ...indentationRanges(lines, tabSize),
+        ...indentationRanges(lines, tabSize, linesInside(strings)),
         ...regionRanges(lines),
-        ...tripleQuoteRanges(lines),
+        ...strings,
       ];
     },
   };
